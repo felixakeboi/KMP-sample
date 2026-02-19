@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Restoring God’s Design for Marriage. Raising Kingdom-minded men and women to build Christ-centered homes.">
+    <title>Kingdom Marriage Project | Restoring God's Design</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #0f172a;    /* Deep Navy */
+            --accent: #c5a059;     /* Warm Gold */
+            --accent-hover: #b08d4a;
+            --text-main: #334155;
+            --text-light: #64748b;
+            --bg-light: #f8fafc;
+            --white: #ffffff;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Inter', sans-serif;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--sans);
+            color: var(--text-main);
+            line-height: 1.7;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .container.narrow {
+            max-width: 700px;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: var(--serif);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* --- Navigation --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-family: var(--sans);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white) !important;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-gold {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.8)), url('https://images.unsplash.com/photo-1511119255263-6f81e6490333?q=80&w=2000') no-repeat center center/cover;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .scripture-quote {
+            margin-top: 2rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--accent);
+            font-style: italic;
+            font-family: var(--serif);
+            font-size: 1.2rem;
+        }
+
+        .scripture-quote span {
+            display: block;
+            font-size: 0.9rem;
+            font-family: var(--sans);
+            font-style: normal;
+            margin-top: 10px;
+            color: var(--accent);
+        }
+
+        /* --- Pillars --- */
+        .pillars {
+            background-color: var(--bg-light);
+        }
+
+        .text-center { text-align: center; }
+
+        .pillar-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .pillar-card i {
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        /* --- Resources --- */
+        .flex-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 2rem;
+        }
+
+        .text-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid #eee;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .card-img {
+            height: 200px;
+        }
+
+        .card-content {
+            padding: 2rem;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            background: var(--bg-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .card h4 {
+            margin: 1rem 0;
+            font-size: 1.4rem;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 1.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* --- Newsletter --- */
+        .newsletter {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .newsletter h2 {
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .subscribe-form {
+            margin-top: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .subscribe-form input {
+            padding: 1.2rem;
+            border: none;
+            border-radius: 4px;
+            font-family: var(--sans);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            padding: 80px 0 40px;
+            background: #0a0f1c;
+            color: #94a3b8;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer a {
+            color: #94a3b8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .footer a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #1e293b;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--accent);
+        }
+
+        /* --- Mobile Styles & Navigation --- */
+        .menu-toggle {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-grid { grid-template-columns: 1fr; }
+            .hero { height: auto; padding: 150px 0 100px; }
+            
+            .menu-toggle { display: flex; }
+            
+            .nav-links {
+                display: none; /* Controlled by JS */
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                padding: 2rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            }
+
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">KINGDOM<span>MARRIAGE</span></a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#pillars">Pillars</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#contact" class="btn btn-primary">Join Movement</a></li>
+            </ul>
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container hero-content">
+            <h1 class="reveal">Restoring God’s <br><span class="accent">Design for Marriage.</span></h1>
+            <p class="reveal">Raising Kingdom-minded men and women to build Christ-centered homes through biblical alignment and covenant leadership.</p>
+            <div class="hero-btns reveal">
+                <a href="#contact" class="btn btn-primary">Join the Movement</a>
+                <a href="#resources" class="btn btn-outline">Explore Teachings</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-grid">
+                <div class="about-text">
+                    <span class="subtitle">Our Vision</span>
+                    <h2 class="reveal">What Is Kingdom Marriage?</h2>
+                    <p class="reveal">Marriage is a <strong>covenant</strong>, not a contract. It is a divine institution designed to reflect the relationship between Christ and His Church. Our mission is to move beyond cultural norms and return to the foundational blueprints of scripture.</p>
+                    <blockquote class="scripture-quote reveal">
+                        "Therefore a man shall leave his father and his mother and hold fast to his wife, and they shall become one flesh." 
+                        <span>— Genesis 2:24</span>
+                    </blockquote>
+                </div>
+                <div class="about-features">
+                    <div class="feat-item reveal">
+                        <h4>Christ as the Model</h4>
+                        <p>Sacrificial leadership and graceful submission in perfect harmony.</p>
+                    </div>
+                    <div class="feat-item reveal" style="margin-top: 2rem;">
+                        <h4>Generational Impact</h4>
+                        <p>Building homes today that secure the faith of your children's children.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pillars" class="pillars">
+        <div class="container">
+            <h2 class="text-center reveal">The Four Pillars</h2>
+            <div class="pillar-grid">
+                <div class="pillar-card reveal">
+                    <i data-lucide="book-open" size="40"></i>
+                    <h3>Biblical Foundation</h3>
+                    <p>Upholding the inerrant Word of God as the final authority for domestic life.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i data-lucide="shield-check" size="40"></i>
+                    <h3>Covenant Leadership</h3>
+                    <p>Equipping men to lead with courage, protection, and spiritual integrity.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i data-lucide="users" size="40"></i>
+                    <h3>Kingdom Partnership</h3>
+                    <p>Cultivating unity that empowers both spouses to fulfill their divine calling.</p>
+                </div>
+                <div class="pillar-card reveal">
+                    <i data-lucide="scroll-text" size="40"></i>
+                    <h3>Generational Impact</h3>
+                    <p>Strategic discipleship of the family unit to leave a lasting spiritual legacy.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="resources" class="resources">
+        <div class="container">
+            <div class="flex-header reveal">
+                <h2>Teaching Resources</h2>
+                <a href="#" class="text-link">View All Library →</a>
+            </div>
+            <div class="resource-grid">
+                <article class="card reveal">
+                    <div class="card-img" style="background: #1e293b url('https://images.unsplash.com/photo-1504052434139-441f2249e000?q=80&w=800') center/cover;"></div>
+                    <div class="card-content">
+                        <span class="tag">Article</span>
+                        <h4>The Priest of the Home</h4>
+                        <p>Understanding the spiritual mandate of the husband as a cover.</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="card-img" style="background: #1e293b url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?q=80&w=800') center/cover;"></div>
+                    <div class="card-content">
+                        <span class="tag">Guide</span>
+                        <h4>The Covenant Conflict</h4>
+                        <p>Resolving marital friction through a biblical lens of reconciliation.</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </article>
+                <article class="card reveal">
+                    <div class="card-img" style="background: #1e293b url('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?q=80&w=800') center/cover;"></div>
+                    <div class="card-content">
+                        <span class="tag">Webinar</span>
+                        <h4>Building on the Rock</h4>
+                        <p>A 4-part series on establishing family altars and daily prayer.</p>
+                        <a href="#">Watch Now</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="newsletter">
+        <div class="container narrow text-center reveal">
+            <h2>Join the Movement</h2>
+            <p>Receive weekly biblical insights and resources for your marriage.</p>
+            <form class="subscribe-form">
+                <input type="text" placeholder="Your Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <button type="submit" class="btn btn-gold">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo" style="color: white;">KINGDOM<span>MARRIAGE</span></a>
+                    <p style="margin-top: 1rem;">Restoring God's Design. One Home at a Time.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigate</h4>
+                    <a href="#about">About</a>
+                    <a href="#resources">Resources</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-social">
+                    <h4>Follow</h4>
+                    <div class="social-icons">
+                        <a href="#">Facebook</a>
+                        <a href="#">Instagram</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Kingdom Marriage Project. Built for His Glory.</p>
+                <p class="tagline">"As for me and my house, we will serve the Lord."</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        menuToggle.addEventListener('click', () => {
+            const isVisible = navLinks.style.display === 'flex';
+            navLinks.style.display = isVisible ? 'none' : 'flex';
+        });
+
+        // Close menu when clicking a link (mobile improvement)
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if(window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+
+        // Scroll Reveal Animation Logic
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const scrollReveal = () => {
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (elementTop < window.innerHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        // Scroll Listeners
+        window.addEventListener('scroll', scrollReveal);
+        window.addEventListener('load', scrollReveal);
+
+        // Sticky Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                nav.style.padding = '0.6rem 0';
+                nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.08)';
+            } else {
+                nav.style.padding = '1rem 0';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
